@@ -1,6 +1,7 @@
 package com.example.praktikumppb
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -15,19 +16,25 @@ import coil.compose.rememberAsyncImagePainter
 import com.example.praktikumppb.viewmodel.AnimeViewModel
 
 @Composable
-fun AnimeListScreen(viewModel: AnimeViewModel = viewModel()) {
+fun AnimeListScreen(
+    viewModel: AnimeViewModel = viewModel(),
+    onAnimeClick: (Int) -> Unit = {}
+) {
     val animeList by viewModel.animeList.collectAsState()
 
     LaunchedEffect(Unit) {
         viewModel.fetchTopAnime()
     }
 
-    LazyColumn(modifier = Modifier.fillMaxSize().padding(8.dp)) {
+    LazyColumn(modifier = Modifier
+        .fillMaxSize()
+        .padding(8.dp)) {
         items(animeList) { anime ->
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(8.dp)
+                    .clickable { onAnimeClick(anime.mal_id) }
             ) {
                 Row(modifier = Modifier.padding(16.dp)) {
                     Image(
